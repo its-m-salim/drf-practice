@@ -1,0 +1,28 @@
+from rest_framework.response import Response
+from .serializers import *
+from rest_framework.generics import CreateAPIView
+from rest_framework.views import APIView
+from django.contrib.auth import login, logout
+
+
+class RegisterView(CreateAPIView):
+    serializer_class = RegisterSerializer
+
+
+
+
+
+class LoginView(APIView):
+    def post(self, request):
+
+        serializer = LoginSerializer(data = request.data)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.validated_data['user']
+   
+        login(request, user)
+        return Response({'message' :"login success"})
+
+class LogoutView(APIView):
+    def post(self, request):
+        logout(request)
+        return Response({'message': "logout suceee"})
